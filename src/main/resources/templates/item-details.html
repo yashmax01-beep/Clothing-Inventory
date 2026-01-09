@@ -1,0 +1,54 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${item.name}">Item</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin:0; background:Canvas; color:CanvasText; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+        nav { display:flex; align-items:center; justify-content:space-between; gap:12px;
+              padding:14px 24px; border-bottom:1px solid #ddd; position:sticky; top:0; background:Canvas; z-index:1; }
+        .brand { font-weight:700; font-size:18px; }
+        a.btn { display:inline-block; background:#0ea5e9; color:white; padding:8px 10px; border-radius:6px; text-decoration:none; }
+
+        .page { display:grid; grid-template-columns: 1.2fr 1fr; gap:24px; }
+        .hero { border:1px solid #ddd; border-radius:10px; overflow:hidden; background:#fff; padding:16px; display:grid; place-items:center; }
+        .hero img { max-width:100%; height:auto; display:block; }
+        .panel { display:flex; flex-direction:column; gap:12px; }
+        .name { font-size:20px; font-weight:700; }
+        .price { font-size:18px; font-weight:700; }
+        .row { display:flex; gap:8px; }
+        .btn-del { background:#e11d48; color:white; padding:8px 10px; border:none; border-radius:6px; cursor:pointer; }
+        @media (max-width: 800px) { .page { grid-template-columns: 1fr; } }
+        @media (prefers-color-scheme: dark) {
+          .hero { background:#111; border-color:#333; }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="brand"><a href="/" style="text-decoration:none; color:inherit;">Clothes</a></div>
+    <a class="btn" href="/items/new">Add item</a>
+</nav>
+
+<div class="container">
+    <div class="page">
+        <div class="hero">
+            <img th:src="@{'/images/' + ${item.imageFilename}}" th:alt="${item.name}">
+        </div>
+        <div class="panel">
+            <div class="name" th:text="${item.name}">Name</div>
+            <div th:text="${item.description}">Description</div>
+            <div class="price" th:text="${#numbers.formatDecimal(item.price, 1, 'COMMA', 2, 'POINT')}">$0.00</div>
+            <div class="row">
+                <a class="btn" href="/">Back</a>
+                <form th:action="@{'/items/' + ${item.id} + '/delete'}" method="post"
+                      onsubmit="return confirm('Delete this item?')">
+                    <button class="btn-del" type="submit">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
